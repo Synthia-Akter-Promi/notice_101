@@ -8,22 +8,31 @@ import 'package:shared_preferences/shared_preferences.dart';
 part 'mock_notices_repository.g.dart';
 
 @Riverpod(keepAlive: true)
+MockNoticesApi mockNoticesApi(Ref ref) {
+  return MockNoticesApi(SharedPreferencesAsync());
+}
+
+@Riverpod(keepAlive: true)
 Dio mockDio(Ref ref) {
   final dio = Dio(BaseOptions(baseUrl: 'https://notice101.mock'));
-  dio.interceptors.add(MockNoticesApi(SharedPreferencesAsync()));
+  dio.interceptors.add(ref.watch(mockNoticesApiProvider));
   ref.onDispose(dio.close);
   return dio;
 }
 
 @Riverpod(keepAlive: true)
 NoticesRepository mockNoticesRepository(Ref ref) {
-  return DioNoticesRepository(ref.watch(mockDioProvider));
+  return DioNoticesRepository(
+    ref.watch(mockDioProvider),
+    ref.watch(mockNoticesApiProvider),
+  );
 }
 
 class DioNoticesRepository implements NoticesRepository {
-  const DioNoticesRepository(this._dio);
+  const DioNoticesRepository(this._dio, this._mockApi);
 
   final Dio _dio;
+  final MockNoticesApi _mockApi;
 
   @override
   Future<List<Notice>> fetchNotices({required NoticeFilter filter}) async {
@@ -65,4 +74,7 @@ class DioNoticesRepository implements NoticesRepository {
       throw const NoticeRepositoryException.save();
     }
   }
+
+  @override
+  void armNextFailure() => _mockApi.armNextFailure();
 }

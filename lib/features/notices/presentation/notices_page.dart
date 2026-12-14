@@ -30,6 +30,15 @@ class _NoticesPageState extends ConsumerState<NoticesPage> {
           orElse: () => Text('appTitle').tr(),
         ),
         actions: [
+          IconButton(
+            tooltip: 'debugFailure'.tr(),
+            icon: const Icon(Icons.bug_report_outlined),
+            onPressed: _armNextFailure,
+          ),
+          TextButton(
+            onPressed: _toggleLanguage,
+            child: const Text('switchLanguage').tr(),
+          ),
           noticesAsync.maybeWhen(
             data: (state) => TextButton(
               onPressed:
@@ -88,18 +97,31 @@ class _NoticesPageState extends ConsumerState<NoticesPage> {
     await ref.read(noticesControllerProvider.notifier).retryLoad();
   }
 
+  void _armNextFailure() {
+    ref.read(noticesRepositoryProvider).armNextFailure();
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text('debugFailureArmed'.tr())));
+  }
+
+  Future<void> _toggleLanguage() async {
+    final next = context.locale.languageCode == 'en'
+        ? const Locale('bn')
+        : const Locale('en');
+    await context.setLocale(next);
+  }
+
   Future<void> _refresh() async {
-    final succeeded = await ref.read(noticesControllerProvider.notifier).refresh();
+    final succeeded = await ref
+        .read(noticesControllerProvider.notifier)
+        .refresh();
     if (!succeeded && mounted) {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
           SnackBar(
             content: const Text('loadErrorDescription').tr(),
-            action: SnackBarAction(
-              label: 'retry'.tr(),
-              onPressed: _retryLoad,
-            ),
+            action: SnackBarAction(label: 'retry'.tr(), onPressed: _retryLoad),
           ),
         );
     }
@@ -151,9 +173,9 @@ class _TitleWithCount extends StatelessWidget {
             child: Text(
               '$unreadCount',
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: colorScheme.onPrimary,
-                    fontWeight: FontWeight.bold,
-                  ),
+                color: colorScheme.onPrimary,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ],
@@ -210,10 +232,7 @@ class _NoticesContent extends StatelessWidget {
         Expanded(
           child: ScrollConfiguration(
             behavior: const MaterialScrollBehavior().copyWith(
-              dragDevices: {
-                PointerDeviceKind.touch,
-                PointerDeviceKind.mouse,
-              },
+              dragDevices: {PointerDeviceKind.touch, PointerDeviceKind.mouse},
             ),
             child: RefreshIndicator(
               onRefresh: onRefresh,
@@ -444,20 +463,32 @@ class _NoticeCard extends StatelessWidget {
     );
   }
 
+  static const _weekdayNames = [
+    'Mon',
+    'Tue',
+    'Wed',
+    'Thu',
+    'Fri',
+    'Sat',
+    'Sun',
+  ];
+
   String _relativeTime(BuildContext context, String publishedAt) {
     if (publishedAt.startsWith('Yesterday')) return 'yesterday'.tr();
 
     final parts = publishedAt.split(' ');
-    final explicitDay = switch (parts.first) {
-      'Mon' => 2,
-      'Sun' => 1,
-      _ => null,
-    };
-    if (explicitDay != null) {
-      return 'daysAgo'.tr(namedArgs: {'count': '$explicitDay'});
+    final weekdayIndex = _weekdayNames.indexOf(parts.first);
+    if (weekdayIndex != -1) {
+      // parts.first names the weekday the notice was published on; count
+      // back from today's weekday so this stays correct on any given day.
+      final today = DateTime.now().weekday - 1;
+      var daysAgo = today - weekdayIndex;
+      if (daysAgo <= 1) daysAgo += 7;
+      return 'daysAgo'.tr(namedArgs: {'count': '$daysAgo'});
     }
 
-    final time = DateTime.tryParse(publishedAt) ??
+    final time =
+        DateTime.tryParse(publishedAt) ??
         _parseTimeOfDay(parts.last, DateTime.now());
     if (time == null) return publishedAt;
     final now = DateTime.now();
@@ -515,7 +546,11 @@ class _NoticesSkeleton extends StatelessWidget {
                       height: 14,
                     ),
                     SizedBox(height: spacing.sm),
-                    _SkeletonBlock(color: skeletonColor, width: 140, height: 12),
+                    _SkeletonBlock(
+                      color: skeletonColor,
+                      width: 140,
+                      height: 12,
+                    ),
                   ],
                 ),
               ),
@@ -552,9 +587,7 @@ class _SkeletonBlock extends StatelessWidget {
 }
 
 class _EmptyNotices extends StatelessWidget {
-  const _EmptyNotices({
-    required this.isUnreadFilter,
-  });
+  const _EmptyNotices({required this.isUnreadFilter});
 
   final bool isUnreadFilter;
 
@@ -642,10 +675,7 @@ class _LoadError extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            FilledButton(
-              onPressed: onRetry,
-              child: const Text('retry').tr(),
-            ),
+            FilledButton(onPressed: onRetry, child: const Text('retry').tr()),
           ],
         ),
       ),

@@ -18,6 +18,11 @@ class MockNoticesApi extends Interceptor {
   final Connectivity _connectivity = Connectivity();
   Map<String, bool>? _readFlags;
   List<Map<String, dynamic>>? _notices;
+  bool _failureArmed = false;
+
+  /// Called from the UI's debug switch. The next request fails once, then
+  /// this disarms itself, whether that next request was a load or a save.
+  void armNextFailure() => _failureArmed = true;
 
   @override
   Future<void> onRequest(
@@ -27,6 +32,14 @@ class MockNoticesApi extends Interceptor {
     await Future<void>.delayed(mockApiDelay);
 
     try {
+      if (_failureArmed) {
+        _failureArmed = false;
+        throw DioException(
+          requestOptions: options,
+          type: DioExceptionType.unknown,
+        );
+      }
+
       final connections = await _connectivity.checkConnectivity();
       if (connections.contains(ConnectivityResult.none)) {
         throw DioException(
