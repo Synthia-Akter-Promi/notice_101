@@ -1,0 +1,126 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষাার অনুস্মাারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাাসের রেকর্ডিং পাওয়াা যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাাসের রেকর্ডিং এখন পাওয়াা যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Final exam routine published",
+      "title_bn": "চূড়ান্ত পরীক্ষার রুটিন প্রকাশিত",
+      "body_en": "The final examination routine is available in the student portal. Please check your subject dates.",
+      "body_bn": "চূড়ান্ত পরীক্ষার রুটিন শিক্ষার্থী পোর্টালে দেওয়া হয়েছে। অনুগ্রহ করে বিষয়ভিত্তিক তারিখ দেখে নাও।",
+      "published_at": "08:30:00",
+      "is_read": false,
+      "link": "https://example.com/final-exam-routine"
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "New science class added",
+      "title_bn": "নতুন বিজ্ঞান ক্লাস যোগ হয়েছে",
+      "body_en": "A revision class on electricity has been added for Thursday at 3 PM.",
+      "body_bn": "বিদ্যুৎ অধ্যায়ের একটি পুনরালোচনা ক্লাস বৃহস্পতিবার বিকাল ৩টায় যোগ করা হয়েছে।",
+      "published_at": "Yesterday 14:15:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Library hours extended",
+      "title_bn": "লাইব্রেরির সময় বাড়ানো হয়েছে",
+      "body_en": "The library will remain open until 7 PM during exam preparation week.",
+      "body_bn": "পরীক্ষার প্রস্তুতি সপ্তাহে লাইব্রেরি সন্ধ্যা ৭টা পর্যন্ত খোলা থাকবে।",
+      "published_at": "Yesterday 12:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "classes",
+      "title_en": "Bring your lab notebook",
+      "title_bn": "ল্যাবের খাতা সঙ্গে আনো",
+      "body_en": "Remember to bring your completed lab notebook to Friday's chemistry class.",
+      "body_bn": "শুক্রবারের রসায়ন ক্লাসে সম্পূর্ণ করা ল্যাবের খাতা সঙ্গে আনতে মনে রেখো।",
+      "published_at": "Yesterday 09:00:00",
+      "is_read": false
+    },
+    {
+      "id": "n_010",
+      "category": "exams",
+      "title_en": "Admit card collection",
+      "title_bn": "প্রবেশপত্র সংগ্রহ",
+      "body_en": "Collect your term examination admit card from the office before Wednesday.",
+      "body_bn": "বুধবারের আগে অফিস থেকে টার্ম পরীক্ষার প্রবেশপত্র সংগ্রহ করো।",
+      "published_at": "Mon 10:20:00",
+      "is_read": true
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Fee payment reminder",
+      "title_bn": "বেতন পরিশোধের অনুস্মারক",
+      "body_en": "Please complete this month's tuition payment by the 25th to avoid a late fee.",
+      "body_bn": "বিলম্ব ফি এড়াতে অনুগ্রহ করে ২৫ তারিখের মধ্যে এই মাসের বেতন পরিশোধ করো।",
+      "published_at": "Sun 16:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_012",
+      "category": "classes",
+      "title_en": "English assignment due",
+      "title_bn": "ইংরেজি অ্যাসাইনমেন্ট জমা",
+      "body_en": "Submit the short story writing assignment at the start of Monday's class.",
+      "body_bn": "সোমবারের ক্লাসের শুরুতে ছোটগল্প লেখার অ্যাসাইনমেন্ট জমা দাও।",
+      "published_at": "Sun 13:15:00",
+      "is_read": true,
+      "link": "https://example.com/assignment-guide"
+    }
+  ]
+}
