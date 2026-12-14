@@ -137,3 +137,40 @@ Start with the Step 1 audit report.
 switch wired through the domain layer, app-bar language toggle, a correct
 weekday-based relative-time calculation, regenerated codegen files,
 formatting), this README, and this AI usage log.
+
+## Entry #3 — User, interactive QA session (summarised)
+
+After the initial build, the user walked through the running app in
+`flutter run -d edge` state by state, asking for Bengali/English guidance on
+how to trigger and screenshot each one (loading, empty, "You're all caught
+up", save-failed/rollback, offline error, Bangla locale, dark mode), and
+asked that any real bug found along the way be fixed without making them
+investigate it themselves.
+
+**What it produced:**
+- Found and fixed a real, reproducible crash: switching to the Bangla locale
+  threw "No MaterialLocalizations found" / "No CupertinoLocalizations found".
+  Root cause was that this Flutter SDK ships Material/Cupertino widgets as
+  separate `material_ui` / `cupertino_ui` packages rather than bundling them
+  into `flutter_localizations`' own exports, so `context.localizationDelegates`
+  alone wasn't enough. Fix: explicitly added
+  `GlobalMaterialLocalizations.delegate`, `GlobalWidgetsLocalizations.delegate`,
+  and `GlobalCupertinoLocalizations.delegate` in `main.dart` (with `hide`
+  clauses to resolve the resulting ambiguous-import), and added `cupertino_ui`
+  as an explicit `pubspec.yaml` dependency. (Commit `9d758ef`.)
+- Diagnosed and fixed an unrelated file-corruption incident in `lib/main.dart`
+  (it had been externally overwritten with stale placeholder code) by
+  re-reading and restoring it, after the user asked to handle it
+  independently ("tmi check kre sob thik thak kro").
+- Walked the user through Edge DevTools techniques: phone-size device
+  emulation, Network-tab offline simulation (toggle Offline only *after* the
+  app has loaded, never reload while offline), and Application → Storage →
+  "Clear site data" to reset the mock's persisted read-flags for a clean
+  retest.
+- Verified every required state live, including the debug failure switch,
+  single-notice and "Mark all read" rollback, and offline recovery via Retry.
+- Captured real screenshots for all 10 items in the README's Screenshots
+  checklist and added them to a new `screenshots/` folder, replacing the
+  placeholder checkboxes.
+- Re-ran `dart format .`, `flutter analyze` (clean), and `flutter test` (all
+  passing) after these changes.

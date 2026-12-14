@@ -147,17 +147,25 @@ code changes.
 
 ## Screenshots
 
-_Add screenshots of each state here before submitting:_
-
-- [ ] Notices list (All filter, mixed read/unread)
-- [ ] Unread filter + category chip applied
-- [ ] Notice opened in place (expanded card)
-- [ ] Save failed / rollback snackbar with Retry
-- [ ] Loading skeleton
-- [ ] Empty state (`kSimulateEmpty = true`)
-- [ ] "You're all caught up" (Unread filter, nothing unread)
-- [ ] Error state (offline) with Retry
-- [ ] Bangla locale
-- [ ] Dark mode
+- [x] Notices list (All filter, mixed read/unread)
+  ![Notices list](screenshots/01-notices-list-all.png)
+- [x] Unread filter
+  ![Unread filter](screenshots/02-unread-filter.png)
+- [x] Notice opened in place (expanded card, with attachment chip)
+  ![Notice expanded](screenshots/03-notice-expanded.png)
+- [x] Save failed / rollback snackbar with Retry
+  ![Save failed / rollback](screenshots/04-save-failed-rollback.png)
+- [x] Loading skeleton
+  ![Loading skeleton](screenshots/05-loading-skeleton.png)
+- [x] Empty state (`kSimulateEmpty = true`)
+  ![Empty state](screenshots/06-empty-state.png)
+- [x] "You're all caught up" (Unread filter, nothing unread)
+  ![You're all caught up](screenshots/07-caught-up.png)
+- [x] Error state (offline) with Retry
+  ![Error state](screenshots/08-error-offline.png)
+- [x] Bangla locale
+  ![Bangla locale](screenshots/09-bangla-locale.png)
+- [x] Dark mode
+  ![Dark mode](screenshots/10-dark-mode.png)
 
 _30-second screen recording: add a link or file reference here._
